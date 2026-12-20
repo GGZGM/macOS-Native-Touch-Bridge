@@ -1,0 +1,11 @@
+Help me adapt my third-party USB capacitive touchscreen for native macOS multi-touch.
+Project https://github.com/GGZGM/macOS-Native-Touch-Bridge
+Read README.md and PORTING.md in the repository first.
+
+1. Run TouchProbe and check the AppKit direct touch counter. If direct touches already reach AppKit, test my target app before considering a driver.
+2. Inspect the displays, USB interfaces, HID descriptors and report layout without writing to the device. List verified values and unknowns. Ask me to choose if multiple devices match.
+3. Adapt the match criteria, display binding, contact parser and mode logic for my hardware. Write synthetic report tests before changing the parser. Verify the protocol before sending any sample mode commands or starting the menu app, which switches modes automatically.
+4. Keep system security settings intact and a separate mouse and keyboard available. Leave existing drivers installed. Before signing or installing, show me the exact match criteria, how to restore mouse mode and how to uninstall. Wait for my approval.
+5. Use TouchProbe to verify direct input, one finger, two fingers and release. Test reconnection and switching back to mouse mode. Report hardware results, simulations and untested cases separately.
+
+Keep device UUIDs, serial numbers, raw input logs and signing assets local.

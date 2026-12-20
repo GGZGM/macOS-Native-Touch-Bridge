@@ -28,6 +28,15 @@ int main(void) {
         [NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
         SimulatedPanel *c = [SimulatedPanel new];
         [c applicationDidFinishLaunching:[NSNotification notificationWithName:NSApplicationDidFinishLaunchingNotification object:NSApp]];
+        NSStatusItem *icon = [c valueForKey:@"item"];
+        NSMenu *about = [icon.menu itemWithTitle:@"关于 CFORCE 触控"].submenu;
+        assert([about itemWithTitle:@"作者 · 缸缸在干嘛（GGZGM）"]);
+        assert([about itemWithTitle:@"复制 AI 适配提示词"].action == @selector(copyPrompt:));
+        for (NSString *title in @[@"B 站主页", @"GitHub 主页", @"项目源码与使用说明"]) {
+            NSMenuItem *link = [about itemWithTitle:title];
+            assert(link.target == c && link.action == @selector(openPage:));
+            assert([[link.representedObject scheme] isEqual:@"https"]);
+        }
         NSMenuItem *touch = [c valueForKey:@"touch"], *mouse = [c valueForKey:@"mouse"];
         IOHIDDeviceRef a = (__bridge IOHIDDeviceRef)@"panel A";
         IOHIDDeviceRef b = (__bridge IOHIDDeviceRef)@"panel B";

@@ -1,6 +1,6 @@
 # macOS Native Touch Bridge
 
-**English** · [简体中文](README.zh-CN.md)　|　[Setup and AI porting guide](PORTING.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Setup guide](PORTING.md) · [Copy the AI porting prompt](AI_PROMPT.txt)
 
 **Bring native macOS multi-touch to third-party capacitive touchscreens.**
 
@@ -16,7 +16,9 @@ I’m sharing the approach and driver source here so you can use an AI coding as
 
 ## 1. Compatibility
 
-I’ve tested taps, drags and two-finger pinches on one CFORCE display (USB `27c6:0529`) with an M4 Max MacBook Pro running macOS 27.2.1. You’ll need to configure the source for your hardware and sign your own build. There’s no universal installer.
+**Native macOS multi-touch works end to end on the tested display.** The driver passes individual finger contacts to macOS, the system recognizes the display as a touchscreen, and AppKit receives direct touch events (`NSTouchTypeDirect`). Each app decides which gestures to support.
+
+I tested one CFORCE display (USB `27c6:0529`) with an M4 Max MacBook Pro running macOS 27.2.1. You’ll need to configure the source for your hardware and sign your own build. There’s no universal installer.
 
 ## 2. Setup and use
 
@@ -58,7 +60,9 @@ Build and open the [menu bar app](PORTING.md#menu). It enables **原生触控** 
 
 ## 3. Adapt your screen with AI
 
-Open the cloned project in your AI coding tool. Expand “Using a coding assistant?” at the top of the [porting guide](PORTING.md) and copy the prompt. Ask the assistant to inspect the device without writing to it and list the settings to change. Before installing, confirm the driver matches your touchscreen and you can restore mouse mode.
+1. Connect your screen and open the cloned project in your AI coding tool.
+2. Open the [English prompt](AI_PROMPT.txt), use the copy button at the top right of the file and paste it into your assistant. The menu bar app also offers a [Chinese prompt](AI_PROMPT.zh-CN.txt) under **关于 CFORCE 触控 → 复制 AI 适配提示词**.
+3. Start with a read-only inspection. Before installing, confirm the driver matches your touchscreen and you can restore mouse mode.
 
 ## 4. Known limitations and precautions
 

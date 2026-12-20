@@ -1,6 +1,6 @@
 # macOS Native Touch Bridge
 
-[English](README.md) · **简体中文**　|　[配置与 AI 适配指南](PORTING.zh-CN.md)
+[English](README.md) · **简体中文**　|　[配置指南](PORTING.zh-CN.md) · [复制 AI 适配提示词](AI_PROMPT.zh-CN.txt)
 
 **让第三方电容触控屏支持 macOS 原生多点触控。**
 
@@ -16,7 +16,9 @@
 
 ## 1. 支持情况
 
-目前仅在 M4 Max MacBook Pro、macOS 27.2.1 和一块 CFORCE 屏（USB `27c6:0529`）上实测，确认支持轻点、拖动和双指捏合。仓库提供源码，需要按设备配置并自行签名，没有通用安装包。
+**这块屏已经完整跑通了 macOS 原生多点触控。** 驱动将每根手指的触点交给系统，macOS 将这块屏识别为触摸屏，AppKit 应用能直接收到原生触摸事件（`NSTouchTypeDirect`）。具体支持哪些手势由应用决定。
+
+实测设备为 M4 Max MacBook Pro、macOS 27.2.1 和一块 CFORCE 屏（USB `27c6:0529`）。仓库提供源码，需要按设备配置并自行签名，没有通用安装包。
 
 ## 2. 如何配置和使用
 
@@ -58,7 +60,9 @@ clang -fobjc-arc -framework AppKit TouchProbe.m -o "$out/TouchProbe" &&
 
 ## 3. 如何让 AI 适配你的屏幕
 
-用 AI 编程工具打开下载好的项目，展开[适配指南](PORTING.zh-CN.md)开头的「用 AI 适配？」并复制提示词。先让 AI 只读检查设备，列出需要修改的参数。确认匹配的是你的触控屏，并且能切回鼠标模式，再进行安装。
+1. 用 AI 编程工具打开下载好的项目，接好触控屏。
+2. 打开[中文提示词](AI_PROMPT.zh-CN.txt)，点击文件右上角的复制按钮，粘贴给 AI。已安装菜单工具的用户也可以选「关于 CFORCE 触控 → 复制 AI 适配提示词」。
+3. 先让 AI 只读检查设备。确认匹配的是你的触控屏，并且能切回鼠标模式，再进行安装。
 
 ## 4. 已知限制与注意事项
 

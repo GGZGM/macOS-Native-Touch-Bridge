@@ -8,6 +8,7 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 plutil -lint Info.plist
 cp Info.plist "$app/Contents/"
 cp AppIcon.icns "$app/Contents/Resources/"
+cp ../AI_PROMPT.zh-CN.txt "$app/Contents/Resources/"
 clang -O2 -Wall -Werror -fobjc-arc -mmacosx-version-min=27.0 -framework IOKit -framework AppKit -framework ServiceManagement main.m -o "$app/Contents/MacOS/CFPanelMenu"
 codesign --sign "$identity" --options runtime --timestamp=none "$app"
 codesign --verify --strict "$app"

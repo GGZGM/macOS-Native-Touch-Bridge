@@ -6,12 +6,7 @@ Run the commands from the repository root. Step 1 reads device information. Step
 
 **Before installing**　You need Apple development signing and the system extension and DriverKit entitlements. The test Mac had the undocumented `SupportExternalTouchscreen` feature enabled and SIP was already off. Compatibility with default settings is unverified. Keep system protections enabled and a separate mouse and keyboard available.
 
-<details>
-<summary>Using a coding assistant? Copy this prompt</summary>
-
-> Follow this guide to adapt my USB touchscreen. Start with read-only checks of displays, USB interfaces, HID descriptors and reports. Ask me to choose if there are multiple candidates. List observed values and unknowns. Keep security settings intact and leave my keyboard and mouse available. Never send the sample mode command blindly. Write synthetic report tests before editing the parser. Show me the match criteria and recovery plan, then wait for approval before installation. Use TouchProbe to check one finger, two fingers and release. Test reconnection and mouse mode. Keep UUIDs, serial numbers, raw logs and signing assets local.
-
-</details>
+**[Copy the AI porting prompt](AI_PROMPT.txt)**　Use the copy button at the top right of the file, then paste the text into a coding assistant with access to your local project and hardware.
 
 ## 1. Identify the USB interface and display UUID
 

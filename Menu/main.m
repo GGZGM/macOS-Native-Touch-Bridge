@@ -172,6 +172,40 @@ static void removal(void *ctx, IOReturn result, void *sender, IOHIDDeviceRef dev
     if (error) [[NSAlert alertWithError:error] runModal];
 }
 
+- (void)openPage:(NSMenuItem *)sender {
+    [NSWorkspace.sharedWorkspace openURL:sender.representedObject];
+}
+
+- (void)copyPrompt:(NSMenuItem *)sender {
+    NSURL *url = [NSBundle.mainBundle URLForResource:@"AI_PROMPT.zh-CN" withExtension:@"txt"];
+    NSString *prompt = url ? [NSString stringWithContentsOfURL:url encoding:NSUTF8StringEncoding error:nil] : nil;
+    if (!prompt.length) { NSBeep(); return; }
+    NSPasteboard *board = NSPasteboard.generalPasteboard;
+    [board clearContents];
+    if (![board setString:prompt forType:NSPasteboardTypeString]) NSBeep();
+}
+
+- (NSMenu *)aboutMenu {
+    NSMenu *about = [[NSMenu alloc] initWithTitle:@"关于 CFORCE 触控"];
+    NSString *version = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
+    [about addItem:[NSMenuItem sectionHeaderWithTitle:[@"CFORCE 触控 " stringByAppendingString:version ?: @""]]];
+    [about addItemWithTitle:@"作者 · 缸缸在干嘛（GGZGM）" action:nil keyEquivalent:@""];
+    [about addItem:NSMenuItem.separatorItem];
+    for (NSArray<NSString *> *link in @[
+        @[@"B 站主页", @"https://space.bilibili.com/21401670"],
+        @[@"GitHub 主页", @"https://github.com/GGZGM"],
+        @[@"项目源码与使用说明", @"https://github.com/GGZGM/macOS-Native-Touch-Bridge/blob/main/README.zh-CN.md"]
+    ]) {
+        NSMenuItem *entry = [about addItemWithTitle:link[0] action:@selector(openPage:) keyEquivalent:@""];
+        entry.target = self;
+        entry.representedObject = [NSURL URLWithString:link[1]];
+        entry.image = [NSImage imageWithSystemSymbolName:@"arrow.up.right" accessibilityDescription:nil];
+    }
+    [about addItem:NSMenuItem.separatorItem];
+    [about addItemWithTitle:@"复制 AI 适配提示词" action:@selector(copyPrompt:) keyEquivalent:@""].target = self;
+    return about;
+}
+
 - (void)menuWillOpen:(NSMenu *)menu {
     [self updateLogin];
     [self checkDriver:nil];
@@ -209,6 +243,8 @@ static void removal(void *ctx, IOReturn result, void *sender, IOHIDDeviceRef dev
     [menu addItem:NSMenuItem.separatorItem];
     login = [menu addItemWithTitle:@"登录时启动" action:@selector(toggleLogin:) keyEquivalent:@""];
     login.target = self;
+    [menu addItem:NSMenuItem.separatorItem];
+    [menu addItemWithTitle:@"关于 CFORCE 触控" action:nil keyEquivalent:@""].submenu = [self aboutMenu];
     [menu addItemWithTitle:@"退出 CFORCE 触控" action:@selector(terminate:) keyEquivalent:@"q"].target = NSApp;
     item.menu = menu;
     [self show:Unknown note:@"未连接 · 请使用原 USB 接口"];
