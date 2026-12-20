@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1C24DC14FF71AA1B6DDF487F /* CFPanel.dext in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = B52A754166E81DE6006A0BF7 /* CFPanel.dext */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		280B151E396603F81A7167C5 /* CFPanel.iig in Sources */ = {isa = PBXBuildFile; fileRef = B196F9F92A8F9BE9BA2E1504 /* CFPanel.iig */; };
+		CC4C2E873D7E9F3EC580CFC7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 549DA91643E67638F7B09B87 /* main.swift */; };
+		E145BF66C17B440573EAE82F /* CFPanel.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 11A3F21684DC0772C822F9A7 /* CFPanel.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3E58CE85DC455A995B069F60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E6EB3876FB45B947EE0F8B67 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D542A24024406C08555BF70A;
+			remoteInfo = CFPanel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		34E18EE7A0B01E075994D5E8 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				1C24DC14FF71AA1B6DDF487F /* CFPanel.dext in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		11A3F21684DC0772C822F9A7 /* CFPanel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = CFPanel.cpp; sourceTree = "<group>"; };
+		239D04F1428A1484776A2335 /* PanelTest.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PanelTest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		293F64D7143BF7DAE372D8AB /* Driver.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Driver.entitlements; sourceTree = "<group>"; };
+		549DA91643E67638F7B09B87 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		783FACC71EF548DAD4D2DE0E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7F0E117B5D8198E01BF036DC /* Host.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Host.entitlements; sourceTree = "<group>"; };
+		B196F9F92A8F9BE9BA2E1504 /* CFPanel.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = CFPanel.iig; sourceTree = "<group>"; };
+		B52A754166E81DE6006A0BF7 /* CFPanel.dext */ = {isa = PBXFileReference; explicitFileType = "wrapper.driver-extension"; includeInIndex = 0; path = CFPanel.dext; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		7116E3A9D62B38A1C2FDF442 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B52A754166E81DE6006A0BF7 /* CFPanel.dext */,
+				239D04F1428A1484776A2335 /* PanelTest.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		88733E114CB805F04C5DF55B /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				7F0E117B5D8198E01BF036DC /* Host.entitlements */,
+				549DA91643E67638F7B09B87 /* main.swift */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		9BF09725105EC03E69D8DFEA /* Driver */ = {
+			isa = PBXGroup;
+			children = (
+				11A3F21684DC0772C822F9A7 /* CFPanel.cpp */,
+				B196F9F92A8F9BE9BA2E1504 /* CFPanel.iig */,
+				293F64D7143BF7DAE372D8AB /* Driver.entitlements */,
+				783FACC71EF548DAD4D2DE0E /* Info.plist */,
+			);
+			path = Driver;
+			sourceTree = "<group>";
+		};
+		D2A4A4AA62DCCF8FB81CA511 = {
+			isa = PBXGroup;
+			children = (
+				9BF09725105EC03E69D8DFEA /* Driver */,
+				88733E114CB805F04C5DF55B /* Host */,
+				7116E3A9D62B38A1C2FDF442 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C91E4041745B7C04BB9F667F /* PanelTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B915B3CC95F78F636AFA5289 /* Build configuration list for PBXNativeTarget "PanelTest" */;
+			buildPhases = (
+				26507842F6E9C176DD4B5D36 /* Sources */,
+				34E18EE7A0B01E075994D5E8 /* Embed System Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6185B7C2F35926B614270D3E /* PBXTargetDependency */,
+			);
+			name = PanelTest;
+			packageProductDependencies = (
+			);
+			productName = PanelTest;
+			productReference = 239D04F1428A1484776A2335 /* PanelTest.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D542A24024406C08555BF70A /* CFPanel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8878908AA5D5F819F0ECF36B /* Build configuration list for PBXNativeTarget "CFPanel" */;
+			buildPhases = (
+				FBC4FDC328F6FCFCB4767F44 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CFPanel;
+			packageProductDependencies = (
+			);
+			productName = CFPanel;
+			productReference = B52A754166E81DE6006A0BF7 /* CFPanel.dext */;
+			productType = "com.apple.product-type.driver-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E6EB3876FB45B947EE0F8B67 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					C91E4041745B7C04BB9F667F = {
+						ProvisioningStyle = Automatic;
+					};
+					D542A24024406C08555BF70A = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B755AFA446AEFB9B731ECE5D /* Build configuration list for PBXProject "PanelTest" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D2A4A4AA62DCCF8FB81CA511;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7116E3A9D62B38A1C2FDF442 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C91E4041745B7C04BB9F667F /* PanelTest */,
+				D542A24024406C08555BF70A /* CFPanel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		26507842F6E9C176DD4B5D36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CC4C2E873D7E9F3EC580CFC7 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBC4FDC328F6FCFCB4767F44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E145BF66C17B440573EAE82F /* CFPanel.cpp in Sources */,
+				280B151E396603F81A7167C5 /* CFPanel.iig in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6185B7C2F35926B614270D3E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D542A24024406C08555BF70A /* CFPanel */;
+			targetProxy = 3E58CE85DC455A995B069F60 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0181BC140352BA80031CD328 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Driver/Driver.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
+				INFOPLIST_FILE = Driver/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework HIDDriverKit -framework DriverKit";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.cfpanel.test.driver;
+				PRODUCT_NAME = org.example.cfpanel.test.driver;
+				SDKROOT = driverkit;
+				SUPPORTED_PLATFORMS = driverkit;
+			};
+			name = Debug;
+		};
+		1741709DF27C6FEBA47C7E0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 8;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		64EC8DBF51E95B3A7F373759 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.cfpanel.test;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		991BD0E04460C3F0950E57B0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Driver/Driver.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DRIVERKIT_DEPLOYMENT_TARGET = 27.0;
+				INFOPLIST_FILE = Driver/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "-framework HIDDriverKit -framework DriverKit";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.cfpanel.test.driver;
+				PRODUCT_NAME = org.example.cfpanel.test.driver;
+				SDKROOT = driverkit;
+				SUPPORTED_PLATFORMS = driverkit;
+			};
+			name = Release;
+		};
+		9BA4DDE87070420027D0FB67 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 8;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DCE53BEF92F85D6450BC9CF9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.cfpanel.test;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8878908AA5D5F819F0ECF36B /* Build configuration list for PBXNativeTarget "CFPanel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0181BC140352BA80031CD328 /* Debug */,
+				991BD0E04460C3F0950E57B0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B755AFA446AEFB9B731ECE5D /* Build configuration list for PBXProject "PanelTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1741709DF27C6FEBA47C7E0F /* Debug */,
+				9BA4DDE87070420027D0FB67 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B915B3CC95F78F636AFA5289 /* Build configuration list for PBXNativeTarget "PanelTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64EC8DBF51E95B3A7F373759 /* Debug */,
+				DCE53BEF92F85D6450BC9CF9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E6EB3876FB45B947EE0F8B67 /* Project object */;
+}
