@@ -1,32 +1,41 @@
-# CFPanel
+# macOS Native Touch Bridge
 
-**Native multi-touch on an external USB display for macOS 27.**
-A DriverKit reference implementation for one CFORCE panel, with an AppKit probe and a menu bar switch. [Porting guide for AI coding agents →](PORTING.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Port your display with AI](PORTING.md) · [Ganggang on Bilibili](https://space.bilibili.com/21401670)
 
-**macOS 27.2.1** · **HIDDriverKit** · **CFORCE / 27C6:0529** · **MIT**
+**Native macOS multi-touch for third-party USB touchscreens.** This project includes a DriverKit driver for one CFORCE capacitive display, a menu bar switch and an AppKit touch probe. Other panels need their own hardware mapping.
 
-我想在分体键盘中间放一块触摸屏，做一个桌面控台。屏幕接上 Mac，手指一点，鼠标就跟着跑。换到多点模式后，手指数据有了，屏幕却完全没反应。
+## Why I built this
 
-最有意思的一次测试里，驱动发出 227 帧，系统也收到了 227 帧，画面依然没动。直到我看见 macOS 给它的分类是 `pen`。
+There was just enough room between the two halves of my split keyboard for a spare capacitive touchscreen. I wanted a little control panel where I could tap a shortcut or glance down to check the progress of an AI task.
 
-## 让系统看见一块触摸屏
+I plugged the display into my Mac and tapped it. My pointer jumped from the main monitor to my fingertip. I tried pinching with two fingers. Nothing happened.
 
-这块屏把笔和手指放在同一个 USB 接口。我的做法是保留驱动对物理接口的匹配，在事件服务注册时绑定显示器，并单独声明触摸屏和手指用途。
+If I’m editing a video, I’d like to leave the pointer on the timeline while I use the smaller screen with my other hand. **Could I get macOS to track each finger directly?**
 
-| 层级 | 这块屏上的做法 | 在哪里看 |
+## The 227 frames that went nowhere
+
+In one test the driver sent 227 frames and the system received all 227. Nothing on screen moved. Then I spotted how WindowServer had classified my display. It was a pen.
+
+This panel shares one USB interface between pen and finger input. In version eight I kept the original interface match. When registering the HID event service, I bound it to the display and advertised both touchscreen and finger usages. WindowServer finally changed its classification from `pen` to `touchScreen`.
+
+**Test setup**　M4 Max MacBook Pro · macOS 27.2.1 · CFORCE · USB `27c6:0529`
+
+In a 45-second test the driver decoded 439 reports into 422 valid event frames. The AppKit window received **23 direct touch callbacks** and recognized 2 taps, 9 pans and 6 pinches. These counters measure different stages. A single gesture can span many frames.
+
+## How the bridge works
+
+| Stage | What this panel needs | Source |
 | --- | --- | --- |
-| USB 输入 | 匹配原来的 `0x0D / 0x02` 笔接口，保留独立的鼠标接口 | [Info.plist](Driver/Info.plist) |
-| 触点解析 | 按触点 ID 跟踪按下、移动、抬起，将坐标归一化 | [Contacts.hpp](Driver/Contacts.hpp) |
-| HID 事件服务 | 设置 `displayUUID`，发布 `0x0D / 0x04` 触摸屏和 `0x0D / 0x22` 手指用途 | [CFPanel.cpp](Driver/CFPanel.cpp) |
-| AppKit | 用手势识别器检查 `NSTouchTypeDirect`，区分真正收到的触点和普通鼠标事件 | [TouchProbe.m](TouchProbe.m) |
+| USB interface | Match the existing pen interface at `0x0D / 0x02`. Leave the separate mouse interface alone. | [Info.plist](Driver/Info.plist) |
+| Contacts | Track each contact ID through touch, movement and release. Normalize X and Y. | [Contacts.hpp](Driver/Contacts.hpp) |
+| HID event service | Set `displayUUID` and publish touchscreen `0x0D / 0x04` and finger `0x0D / 0x22` usages. | [CFPanel.cpp](Driver/CFPanel.cpp) |
+| AppKit | Check for `NSTouchTypeDirect` in the gesture recognizer delegate. | [TouchProbe.m](TouchProbe.m) |
 
-**V8 实测**　WindowServer 分类从 `pen` 变成 `touchScreen`。一次 45 秒测试中，439 份报告产生 422 帧有效事件。测试窗口收到 23 次直接触摸回调，识别 2 次点击、9 次平移、6 次捏合。一次手势可以跨很多帧。
+The [menu bar app](Menu/main.m) switches between mouse and touch modes, supports launch at login and checks the device after reconnecting. It waits for the target display and touch service before enabling multi-touch.
 
-[菜单栏工具](Menu/main.m)负责手动切换、登录启动和重连恢复。它只在目标屏幕和触控服务就绪后开启多点模式。
+## Try the tests without installing a driver
 
-## 先跑测试
-
-下面两项不需要安装驱动，不向 USB 设备写入数据。在装有 Xcode 和 macOS 27 SDK 的 Mac 上，从仓库根目录执行。
+These tests send no commands to the USB device. From the repository root on a Mac with Xcode and the macOS 27 SDK, run the following commands.
 
 ```sh
 out=$(mktemp -d)
@@ -37,20 +46,26 @@ clang -fobjc-arc -framework AppKit TouchProbe.m -o "$out/TouchProbe"
 "$out/TouchProbe" --check && "$out/TouchProbe"
 ```
 
-把测试窗口拖到要验证的屏幕，轻点、滑动、双指捏合。重点看上排的「直接触摸」是否增加。下排手势也可能由鼠标或触控板触发。没有触控屏时可以只运行 `--check` 验证窗口和识别器配置。
+Move the test window to the touchscreen, then tap, drag and pinch inside it. Watch the large **直接触摸** counter or the `direct=` value in Terminal. A mouse or trackpad can also trigger the lower gesture counters. With no touchscreen connected, run just the parser and the probe’s `--check` mode to verify the window and recognizer setup.
 
-## 换一块屏幕
+## Porting to another screen
 
-**这是硬件适配参考源码。** 公开版用全零 UUID、`0xFFFFFFFF` 接口位置和示例 Bundle ID 占位，不提供通用安装包。即使用同款屏幕，也需要核对本机参数。先把 [PORTING.md](PORTING.md) 交给 AI，再结合自己的设备报告做适配。
+Start with the [AI porting guide](PORTING.md). It includes a prompt you can copy and a checklist for tracing a touch from USB to AppKit. The sample driver is called `CFPanel` in the source.
 
-- 当前只实测过一台 M4 Max MacBook Pro 和一块 CFORCE 屏。控制器报告布局、坐标范围与模式切换命令都可能因设备而异。
-- 测试机启用了未公开的 `SupportExternalTouchscreen` 功能，SIP 原本已关闭。未验证默认安全配置，也未证明关闭 SIP 是必要条件。请保留系统安全保护和独立的鼠标、键盘。
-- 测试使用开发签名。安装需要自己的开发团队、应用标识、DriverKit 权限和描述文件。系统更新可能改变外接触控行为。
+**This is reference code for one display.** There is no universal installer. The public example uses an all-zero display UUID, a placeholder location of `0xFFFFFFFF` and example bundle IDs. Check your own hardware even if you have the same model.
 
-## References
+- Report layouts, coordinate ranges and mode switching commands can vary by controller.
+- The test Mac had the undocumented `SupportExternalTouchscreen` feature enabled. System Integrity Protection (SIP) was already off. I haven't tested the default security configuration or established that disabling SIP is necessary. Keep system protections enabled and have a separate mouse and keyboard available.
+- I used development signing. Installing your own build requires your own team, identifiers, DriverKit entitlements and provisioning profiles. A macOS update may change how external touch works.
+
+## About me
+
+I’m Ganggang, the tech creator behind [缸缸在干嘛 on Bilibili](https://space.bilibili.com/21401670). I make videos about consumer tech and experiment with the gear on my desk. On GitHub I share tools I build for my workspace and video editing, along with the mistakes that taught me how they work.
+
+## References and thanks
 
 [Apple · AppKit gestures](https://developer.apple.com/documentation/appkit/adopting-gesture-recognizers-in-your-app) · [HIDDriverKit touch events](https://developer.apple.com/documentation/hiddriverkit/iouserhideventservice/dispatchdigitizertouchevent) · [DriverKit entitlements](https://developer.apple.com/documentation/driverkit/requesting-entitlements-for-driverkit-development)
 
-感谢 [glasses666 的外接触控研究](https://github.com/glasses666/macos27-external-touch)，这份记录让我们把注意力放到了服务注册时的显示器绑定。另可参考使用虚拟 HID 的 [Virtual Touch](https://github.com/kduma-OSS/SWIFT-Virtual-Touch-Driver)。
+Thanks to [glasses666’s external touch research](https://github.com/glasses666/macos27-external-touch) for the lead on binding the display when the service registers. For an approach that uses virtual HID, see [Virtual Touch](https://github.com/kduma-OSS/SWIFT-Virtual-Touch-Driver).
 
 [MIT License](LICENSE) · [@GGZGM](https://github.com/GGZGM)
